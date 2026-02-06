@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "needle"
+version = "0.1.0"
+description = "Needle FastAPI with Git backend"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+  "fastapi",
+  "uvicorn",
+  "gitpython"
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
