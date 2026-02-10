@@ -20,9 +20,6 @@ teas: List[Tea] = []
 
 @app.post("/config/repo")
 def configure_repo(repo_path: str):
-    """
-    Configure the git repository path (one-time setup).
-    """
     path = Path(repo_path)
 
     if not path.exists() or not (path / ".git").exists():
@@ -33,9 +30,6 @@ def configure_repo(repo_path: str):
 
 
 def load_teas_from_repo():
-    """
-    Load teas.json from the configured repo into memory.
-    """
     repo = get_repo()
     data_file = get_data_file(repo)
 
@@ -47,9 +41,6 @@ def load_teas_from_repo():
 
 @with_repo
 def persist_data():
-    """
-    Persist in-memory teas to git-backed file and commit.
-    """
     repo = get_repo()
     data_file = get_data_file(repo)
 
